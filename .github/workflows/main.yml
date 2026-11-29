@@ -75,7 +75,7 @@ jobs:
             artifact: 'dap-baseline-win64'
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           # Full history so the baseline leg can check out the pre-modernization
           # application sources by commit.
@@ -87,7 +87,7 @@ jobs:
           git checkout ${{ matrix.source_ref }} -- main.pyw gui.py sound.py cli.py assets
           git --no-pager diff --stat HEAD -- main.pyw gui.py sound.py cli.py assets
 
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: ${{ matrix.python_version }}
           architecture: 'x64'
@@ -139,7 +139,7 @@ jobs:
           $info | Format-List FileVersion, ProductVersion, FileDescription, ProductName, OriginalFilename, LegalCopyright, Comments
 
       - name: Upload build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: ${{ matrix.artifact }}
           path: dist/dap.exe
